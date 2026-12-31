@@ -1,0 +1,140 @@
+{
+  "healthy/baseline": {
+    "overshoot_pct": 5.602120584407814,
+    "settle_5pct_s": 0.26800000000000024,
+    "roll_rms_err_deg": 4.118211172689436,
+    "min_bus_V": 12.299443812987223,
+    "peak_sag_V": 2.189458970695176,
+    "peak_bus_A": 121.0,
+    "time_at_full_duty_s": 0.056,
+    "altitude_at_end_m": 24.64593235880562
+  },
+  "healthy/v_comp": {
+    "overshoot_pct": 4.4555415121894555,
+    "settle_5pct_s": 0.18300000000000027,
+    "roll_rms_err_deg": 4.108555024682795,
+    "min_bus_V": 12.299217593402377,
+    "peak_sag_V": 2.189685190280022,
+    "peak_bus_A": 121.0,
+    "time_at_full_duty_s": 0.094,
+    "altitude_at_end_m": 24.79859926289881
+  },
+  "healthy/v_comp+priority": {
+    "overshoot_pct": 4.4555415121894555,
+    "settle_5pct_s": 0.18300000000000027,
+    "roll_rms_err_deg": 4.108555024682795,
+    "min_bus_V": 12.299217593402377,
+    "peak_sag_V": 2.189685190280022,
+    "peak_bus_A": 121.0,
+    "time_at_full_duty_s": 0.094,
+    "altitude_at_end_m": 24.79859926289881
+  },
+  "fault/baseline": {
+    "overshoot_pct": 7.679289974488185,
+    "settle_5pct_s": 0.29400000000000004,
+    "roll_rms_err_deg": 4.148407823360252,
+    "min_bus_V": 11.494835383358787,
+    "peak_sag_V": 2.994067400323612,
+    "peak_bus_A": 121.0,
+    "time_at_full_duty_s": 0.062,
+    "altitude_at_end_m": 24.412927680972086
+  },
+  "fault/v_comp": {
+    "overshoot_pct": 0.6010105211300214,
+    "settle_5pct_s": 0.19399999999999995,
+    "roll_rms_err_deg": 4.142829997710784,
+    "min_bus_V": 11.27290303021966,
+    "peak_sag_V": 3.2159997534627394,
+    "peak_bus_A": 121.0,
+    "time_at_full_duty_s": 0.138,
+    "altitude_at_end_m": 24.799609159397118
+  },
+  "fault/v_comp+priority": {
+    "overshoot_pct": 0.6010105211300214,
+    "settle_5pct_s": 0.19399999999999995,
+    "roll_rms_err_deg": 4.142829997710784,
+    "min_bus_V": 11.27290303021966,
+    "peak_sag_V": 3.2159997534627394,
+    "peak_bus_A": 121.0,
+    "time_at_full_duty_s": 0.138,
+    "altitude_at_end_m": 24.799609159397118
+  },
+  "stress/baseline": {
+    "overshoot_pct": 4.388313773584684,
+    "settle_5pct_s": 0.4440000000000002,
+    "roll_rms_err_deg": 3.833902120644951,
+    "min_bus_V": 9.59374844972173,
+    "peak_sag_V": 4.7094654700061085,
+    "peak_bus_A": 87.9357766488823,
+    "time_at_full_duty_s": 0.152,
+    "altitude_at_end_m": 24.143703641656554
+  },
+  "stress/v_comp": {
+    "overshoot_pct": 0.0,
+    "settle_5pct_s": 0.43200000000000016,
+    "roll_rms_err_deg": 3.854968245022761,
+    "min_bus_V": 9.594558975269194,
+    "peak_sag_V": 4.708654944458644,
+    "peak_bus_A": 87.8981843020075,
+    "time_at_full_duty_s": 0.28800000000000003,
+    "altitude_at_end_m": 24.7566066205889
+  },
+  "stress/v_comp+priority": {
+    "overshoot_pct": 1.660396250397227,
+    "settle_5pct_s": 0.18900000000000006,
+    "roll_rms_err_deg": 3.780168210411156,
+    "min_bus_V": 9.594558975269194,
+    "peak_sag_V": 4.708654944458644,
+    "peak_bus_A": 87.8981843020075,
+    "time_at_full_duty_s": 0.314,
+    "altitude_at_end_m": 24.750529475628635
+  },
+  "pm/16.8V/nocomp": {
+    "loop_gain": 1.0488677455902575,
+    "crossover_rad_s": 21.37797172489203,
+    "phase_margin_deg": 56.37918569803503
+  },
+  "pm/16.8V/comp": {
+    "loop_gain": 0.9999999999999997,
+    "crossover_rad_s": 20.305579147271402,
+    "phase_margin_deg": 55.86432909017516
+  },
+  "pm/14.8V/nocomp": {
+    "loop_gain": 0.9999999999999997,
+    "crossover_rad_s": 20.305579147271402,
+    "phase_margin_deg": 55.86432909017516
+  },
+  "pm/14.8V/comp": {
+    "loop_gain": 0.9999999999999997,
+    "crossover_rad_s": 20.305579147271402,
+    "phase_margin_deg": 55.86432909017516
+  },
+  "pm/13.0V/nocomp": {
+    "loop_gain": 0.9485966302300094,
+    "crossover_rad_s": 19.20057194876037,
+    "phase_margin_deg": 55.45031554658149
+  },
+  "pm/13.0V/comp": {
+    "loop_gain": 0.9999999999999997,
+    "crossover_rad_s": 20.305579147271402,
+    "phase_margin_deg": 55.86432909017516
+  },
+  "pm/11.5V/nocomp": {
+    "loop_gain": 0.8990344337363233,
+    "crossover_rad_s": 18.16824449410044,
+    "phase_margin_deg": 55.15151623564704
+  },
+  "pm/11.5V/comp": {
+    "loop_gain": 0.9999999999999997,
+    "crossover_rad_s": 20.305579147271402,
+    "phase_margin_deg": 55.86432909017516
+  },
+  "endurance/healthy": {
+    "minutes": 18.433333333333334,
+    "soc_left": 0.03770255150303507
+  },
+  "endurance/fault": {
+    "minutes": 3.35,
+    "soc_left": 0.8293104498843424
+  }
+}
