@@ -1,27 +1,39 @@
-# Coupled UAV flight-control / power-bus co-simulation
+# Power-Aware UAV Flight-Control Co-Simulation
 
-6-DOF quadrotor + averaged BLDC/ESC + 4S LiPo (2-RC Thevenin per cell), with a
-cascaded altitude/attitude controller and a single-cell resistance fault.
+A 6-DOF quadrotor simulation where the flight controller and battery
+affect each other: motor current causes voltage sag, which limits
+motor speed and therefore control.
 
-    pip install numpy scipy matplotlib pytest
-    python analysis.py        # results.json, stress_response.png
-    python payload.py         # moderate-fault payload sweep
-    pytest -q
+Includes BLDC motors, averaged ESCs, a 4S LiPo (2-RC model per cell),
+cascaded altitude/attitude control and a single-cell resistance fault.
 
-Controllers
-- `baseline`: duty computed assuming a fixed 14.8 V bus
-- `v_comp`: duty scaled by the measured (filtered) bus voltage
-- `v_comp+priority`: also lowers collective thrust to preserve roll/pitch/yaw torque
+## Run it
+```
+pip install -r requirements.txt
+python analysis.py
+python payload.py
+python -m pytest -q
+```
 
-Cases
-- `healthy`, `fault`: climb at 1 s, roll step at 2.5 s (SOC 35 %; fault = 10x R0 on one cell at 2 s)
-- `stress`: SOC 20 %, fault at 0.5 s, roll step at 1.2 s during the saturated climb
+## Key result (simulated)
+3.6 kg, 20% charge, one cell at 3x resistance, 25° roll during a climb.
 
-Limitations
-- Parameters are representative, not measured; nothing is validated against hardware.
-- ESC is cycle-averaged; no winding inductance, switching ripple or thermal model.
-- Ideal state feedback (no IMU noise or estimator). Simple drag, no inflow effects.
-- Phase margin is for a linearised roll-rate loop at hover.
-- Endurance is quasi-static hover, full charge to 3.3 V on the worst cell, no ESC losses.
-- The fault is assumed to be a step change in one cell's series resistance.
-- The 10x `stress` case drives the faulted cell near 0 V: treat it as a numerical limit test, not a flight prediction.
+| Controller | Roll overshoot | Settling (5%) |
+|---|---|---|
+| Fixed-voltage baseline | 36% | 1.21 s |
+| Voltage compensation | 20% | 1.14 s |
+| Compensation + torque priority | 4% | 0.18 s |
+
+The weak cell reaches about 2.7 V, below a typical 3.0 V cutoff.
+
+## Stress test
+![Stress test](stress_response.png)
+
+A 10x fault at 2.2 kg. This is a numerical limit test, not a flight
+prediction, and not the case in the table above.
+
+## Limitations
+- Parameters are representative and not validated against hardware.
+- No switching ripple, winding inductance or thermal model.
+- Ideal state feedback with no sensor noise.
+- The payload sweep changes mass but not inertia.
